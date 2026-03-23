@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrowthSpark Agency – Ignite Your Growth</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            spark: { 50:'#fff7ed', 100:'#ffedd5', 200:'#fed7aa', 300:'#fdba74', 400:'#fb923c', 500:'#f97316', 600:'#ea580c', 700:'#c2410c', 800:'#9a3412', 900:'#7c2d12' },
+            navy: { 50:'#f0f4ff', 100:'#e0e9ff', 200:'#c7d7fe', 300:'#a5b8fb', 400:'#818cf8', 500:'#6366f1', 600:'#4f46e5', 700:'#4338ca', 800:'#3730a3', 900:'#312e81', 950:'#0a0a1a' },
+            dark: { 900:'#080810', 800:'#0d0d1f', 700:'#111128', 600:'#161635', 500:'#1e1e42' }
+          },
+          fontFamily: {
+            display: ['Syne', 'sans-serif'],
+            body: ['DM Sans', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-dark-900 text-white font-body overflow-x-hidden">
+
+  <!-- ═══════════════ HEADER / NAV ═══════════════ -->
+  <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <nav class="max-w-7xl mx-auto px-6 flex items-center justify-between h-20">
+      <!-- Logo -->
+      <a href="#home" class="logo flex items-center gap-3 group" data-page="home">
+        <div class="logo-rocket relative w-10 h-10 flex items-center justify-center">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-10 h-10">
+            <circle cx="20" cy="20" r="20" fill="url(#rocketBg)" class="logo-circle"/>
+            <path d="M20 8C20 8 26 12 26 20C26 25 23.5 28 20 32C16.5 28 14 25 14 20C14 12 20 8 20 8Z" fill="white" opacity="0.95"/>
+            <circle cx="20" cy="20" r="3" fill="url(#rocketBg)"/>
+            <path d="M14 22L10 26L14 24L14 22Z" fill="white" opacity="0.7"/>
+            <path d="M26 22L30 26L26 24L26 22Z" fill="white" opacity="0.7"/>
+            <path d="M17 29L20 35L23 29" fill="url(#flameFill)" opacity="0.9"/>
+            <defs>
+              <linearGradient id="rocketBg" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#f97316"/>
+                <stop offset="1" stop-color="#ea580c"/>
+              </linearGradient>
+              <linearGradient id="flameFill" x1="20" y1="29" x2="20" y2="35" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fbbf24"/>
+                <stop offset="1" stop-color="#f97316"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <span class="flame-glow"></span>
+        </div>
+        <span class="font-display text-xl font-800 tracking-tight">
+          Growth<span class="text-spark-500">Spark</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <div class="hidden lg:flex items-center gap-1">
+        <a href="#home" class="nav-link" data-page="home">Home</a>
+        <a href="#about" class="nav-link" data-page="about">About</a>
+        <div class="nav-dropdown relative group">
+          <button class="nav-link flex items-center gap-1">
+            Services
+            <svg class="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="dropdown-menu absolute top-full left-1/2 -translate-x-1/2 mt-2 w-56 py-2 rounded-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 translate-y-2 group-hover:translate-y-0">
+            <a href="#services" class="dropdown-item" data-page="services">All Services</a>
+            <a href="#seo" class="dropdown-item" data-page="seo">SEO</a>
+            <a href="#social" class="dropdown-item" data-page="social">Social Media</a>
+            <a href="#ppc" class="dropdown-item" data-page="ppc">PPC Advertising</a>
+          </div>
+        </div>
+        <a href="#casestudies" class="nav-link" data-page="casestudies">Case Studies</a>
+        <a href="#blog" class="nav-link" data-page="blog">Blog</a>
+        <a href="#careers" class="nav-link" data-page="careers">Careers</a>
+        <a href="#contact" class="nav-link" data-page="contact">Contact</a>
+      </div>
+
+      <!-- CTA -->
+      <div class="hidden lg:flex items-center gap-4">
+        <a href="#contact" class="btn-primary">Get Free Audit</a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileToggle" class="lg:hidden w-10 h-10 flex flex-col justify-center gap-[6px] p-1" aria-label="Menu">
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+        <span class="hamburger-line"></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu lg:hidden">
+      <div class="px-6 py-8 space-y-1">
+        <a href="#home" class="mobile-nav-link" data-page="home">Home</a>
+        <a href="#about" class="mobile-nav-link" data-page="about">About</a>
+        <a href="#services" class="mobile-nav-link" data-page="services">Services</a>
+        <a href="#seo" class="mobile-nav-link pl-10 text-sm" data-page="seo">↳ SEO</a>
+        <a href="#social" class="mobile-nav-link pl-10 text-sm" data-page="social">↳ Social Media</a>
+        <a href="#ppc" class="mobile-nav-link pl-10 text-sm" data-page="ppc">↳ PPC Advertising</a>
+        <a href="#casestudies" class="mobile-nav-link" data-page="casestudies">Case Studies</a>
+        <a href="#blog" class="mobile-nav-link" data-page="blog">Blog</a>
+        <a href="#careers" class="mobile-nav-link" data-page="careers">Careers</a>
+        <a href="#contact" class="mobile-nav-link" data-page="contact">Contact</a>
+        <div class="pt-4">
+          <a href="#contact" class="btn-primary block text-center">Get Free Audit</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+  <main>
+
+    <!-- ─── HERO SECTION ─── -->
+    <section id="home" class="hero-section min-h-screen flex items-center relative overflow-hidden pt-20">
+      <div class="hero-bg-grid"></div>
+      <div class="hero-orb hero-orb-1"></div>
+      <div class="hero-orb hero-orb-2"></div>
+      <div class="hero-orb hero-orb-3"></div>
+      <div class="max-w-7xl mx-auto px-6 w-full relative z-10">
+        <div class="grid lg:grid-cols-2 gap-16 items-center">
+          <div class="hero-content">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-spark-500/10 border border-spark-500/30 text-spark-400 text-sm font-medium mb-8 fade-in-up">
+              <span class="w-2 h-2 rounded-full bg-spark-500 animate-pulse"></span>
+              #1 Digital Marketing Agency 2025
+            </div>
+            <h1 class="font-display text-6xl lg:text-7xl xl:text-8xl font-800 leading-none tracking-tight mb-8 fade-in-up" style="animation-delay:.1s">
+              Ignite Your<br>
+              <span class="spark-text-gradient">Digital</span><br>
+              Growth
+            </h1>
+            <p class="text-gray-400 text-lg lg:text-xl leading-relaxed max-w-lg mb-10 fade-in-up" style="animation-delay:.2s">
+              We craft data-driven marketing strategies that transform brands, amplify reach, and deliver measurable ROI. From SEO to PPC — we are your growth engine.
+            </p>
+            <div class="flex flex-wrap gap-4 fade-in-up" style="animation-delay:.3s">
+              <a href="#contact" class="btn-primary btn-lg">Launch Your Campaign →</a>
+              <a href="#casestudies" class="btn-outline btn-lg">View Case Studies</a>
+            </div>
+            <div class="hero-stats flex gap-10 mt-14 fade-in-up" style="animation-delay:.4s">
+              <div>
+                <div class="font-display text-4xl font-800 text-white counter" data-target="500">0</div>
+                <div class="text-gray-500 text-sm mt-1">Clients Worldwide</div>
+              </div>
+              <div class="stat-divider"></div>
+              <div>
+                <div class="font-display text-4xl font-800 text-white counter" data-target="98">0</div>
+                <div class="text-gray-500 text-sm mt-1">% Retention Rate</div>
+              </div>
+              <div class="stat-divider"></div>
+              <div>
+                <div class="font-display text-4xl font-800 text-white counter" data-target="12">0</div>
+                <div class="text-gray-500 text-sm mt-1">Years Experience</div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-visual relative hidden lg:block fade-in-right">
+            <div class="hero-dashboard">
+              <div class="dashboard-card">
+                <div class="flex items-center justify-between mb-4">
+                  <span class="text-gray-400 text-xs font-medium uppercase tracking-wider">Revenue Growth</span>
+                  <span class="text-spark-400 text-xs font-medium">+127% YoY</span>
+                </div>
+                <div class="dashboard-chart">
+                  <svg viewBox="0 0 280 100" class="w-full h-24">
+                    <defs>
+                      <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#f97316" stop-opacity="0.4"/>
+                        <stop offset="100%" stop-color="#f97316" stop-opacity="0"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0,80 C40,75 60,65 80,55 C100,45 110,40 130,30 C150,20 170,25 190,15 C210,5 240,10 280,5 L280,100 L0,100 Z" fill="url(#chartGrad)"/>
+                    <path d="M0,80 C40,75 60,65 80,55 C100,45 110,40 130,30 C150,20 170,25 190,15 C210,5 240,10 280,5" fill="none" stroke="#f97316" stroke-width="2.5" stroke-linecap="round"/>
+                    <circle cx="280" cy="5" r="4" fill="#f97316"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="dashboard-metrics">
+                <div class="metric-card">
+                  <div class="metric-icon bg-blue-500/20 text-blue-400">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                  </div>
+                  <div>
+                    <div class="text-xs text-gray-500">Organic Traffic</div>
+                    <div class="text-white font-display font-700 text-lg">842K</div>
+                  </div>
+                  <span class="text-emerald-400 text-xs ml-auto">↑ 64%</span>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-icon bg-spark-500/20 text-spark-400">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                  </div>
+                  <div>
+                    <div class="text-xs text-gray-500">Conversions</div>
+                    <div class="text-white font-display font-700 text-lg">12.4K</div>
+                  </div>
+                  <span class="text-emerald-400 text-xs ml-auto">↑ 38%</span>
+                </div>
+                <div class="metric-card">
+                  <div class="metric-icon bg-purple-500/20 text-purple-400">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </div>
+                  <div>
+                    <div class="text-xs text-gray-500">ROI</div>
+                    <div class="text-white font-display font-700 text-lg">5.2x</div>
+                  </div>
+                  <span class="text-emerald-400 text-xs ml-auto">↑ 22%</span>
+                </div>
+              </div>
+              <!-- Floating badge -->
+              <div class="floating-badge animate-float">
+                <span class="text-spark-400 font-display font-700 text-lg">🚀</span>
+                <div>
+                  <div class="text-white text-xs font-600">Campaign Live!</div>
+                  <div class="text-gray-400 text-xs">+2.4K leads this week</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Scroll hint -->
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+        <span class="text-gray-600 text-xs tracking-widest uppercase">Scroll</span>
+        <div class="w-px h-8 bg-gradient-to-b from-gray-600 to-transparent"></div>
+      </div>
+    </section>
+
+    <!-- ─── CLIENT LOGOS TICKER ─── -->
+    <section class="py-12 border-y border-white/5 overflow-hidden">
+      <div class="ticker-track flex gap-16 items-center">
+        <div class="ticker-set flex gap-16 items-center shrink-0">
+          <span class="ticker-logo">TechNova</span>
+          <span class="ticker-logo">Shopify+</span>
+          <span class="ticker-logo">CloudCore</span>
+          <span class="ticker-logo">BuildRight</span>
+          <span class="ticker-logo">FinEdge</span>
+          <span class="ticker-logo">MedSync</span>
+          <span class="ticker-logo">EduPath</span>
+          <span class="ticker-logo">RealPro</span>
+        </div>
+        <div class="ticker-set flex gap-16 items-center shrink-0" aria-hidden="true">
+          <span class="ticker-logo">TechNova</span>
+          <span class="ticker-logo">Shopify+</span>
+          <span class="ticker-logo">CloudCore</span>
+          <span class="ticker-logo">BuildRight</span>
+          <span class="ticker-logo">FinEdge</span>
+          <span class="ticker-logo">MedSync</span>
+          <span class="ticker-logo">EduPath</span>
+          <span class="ticker-logo">RealPro</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ABOUT SECTION ─── -->
+    <section id="about" class="py-32 relative overflow-hidden">
+      <div class="section-orb section-orb-left"></div>
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="grid lg:grid-cols-2 gap-20 items-center">
+          <div class="reveal">
+            <div class="section-label">About GrowthSpark</div>
+            <h2 class="section-title">We Don't Just Market.<br>We <span class="spark-text-gradient">Engineer Growth.</span></h2>
+            <p class="text-gray-400 text-lg leading-relaxed mb-6">
+              Founded in 2013, GrowthSpark has grown from a boutique SEO shop into a full-spectrum digital marketing powerhouse trusted by 500+ brands across 30+ countries.
+            </p>
+            <p class="text-gray-400 leading-relaxed mb-10">
+              Our philosophy is simple: every campaign must produce measurable outcomes. We obsess over data, iterate relentlessly, and never accept "good enough" when exceptional is within reach.
+            </p>
+            <div class="grid grid-cols-2 gap-6 mb-10">
+              <div class="about-stat-card">
+                <div class="text-3xl font-display font-800 spark-text-gradient">$2.4B+</div>
+                <div class="text-gray-400 text-sm mt-1">Revenue Generated for Clients</div>
+              </div>
+              <div class="about-stat-card">
+                <div class="text-3xl font-display font-800 spark-text-gradient">150+</div>
+                <div class="text-gray-400 text-sm mt-1">Marketing Specialists</div>
+              </div>
+              <div class="about-stat-card">
+                <div class="text-3xl font-display font-800 spark-text-gradient">30+</div>
+                <div class="text-gray-400 text-sm mt-1">Countries Served</div>
+              </div>
+              <div class="about-stat-card">
+                <div class="text-3xl font-display font-800 spark-text-gradient">47+</div>
+                <div class="text-gray-400 text-sm mt-1">Industry Awards Won</div>
+              </div>
+            </div>
+            <a href="#contact" class="btn-primary">Work With Us →</a>
+          </div>
+          <div class="reveal about-visual">
+            <div class="about-image-stack">
+              <div class="about-img-card about-img-main">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&q=80" alt="Team at work" class="w-full h-full object-cover rounded-2xl"/>
+              </div>
+              <div class="about-img-card about-img-secondary">
+                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=400&q=80" alt="Strategy session" class="w-full h-full object-cover rounded-2xl"/>
+              </div>
+              <div class="about-award-badge">
+                <svg class="w-6 h-6 text-spark-500" fill="currentColor" viewBox="0 0 24 24"><path d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.17.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.64-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg>
+                <div class="text-white font-display font-700 text-sm">Best Agency 2024</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── SERVICES SECTION ─── -->
+    <section id="services" class="py-32 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-20 reveal">
+          <div class="section-label">What We Do</div>
+          <h2 class="section-title">Full-Spectrum <span class="spark-text-gradient">Marketing Services</span></h2>
+          <p class="text-gray-400 text-lg max-w-2xl mx-auto mt-4">From visibility to conversion — every service is built to compound your growth.</p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- SEO -->
+          <div id="seo" class="service-card reveal group">
+            <div class="service-icon-wrap bg-blue-500/10 text-blue-400 group-hover:bg-blue-500/20">
+              <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-700 text-white mt-5 mb-3">Search Engine Optimization</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">Dominate SERPs with technical SEO, content strategy, and authoritative link building that drives sustainable organic growth.</p>
+            <ul class="service-features">
+              <li>Technical SEO Audits</li>
+              <li>Keyword Strategy</li>
+              <li>Link Building</li>
+              <li>Local SEO</li>
+            </ul>
+            <a href="#seo" class="service-link group-hover:text-spark-400">Explore SEO →</a>
+          </div>
+          <!-- Social Media -->
+          <div id="social" class="service-card reveal group" style="animation-delay:.1s">
+            <div class="service-icon-wrap bg-pink-500/10 text-pink-400 group-hover:bg-pink-500/20">
+              <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-700 text-white mt-5 mb-3">Social Media Marketing</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">Build communities, craft viral content, and turn followers into loyal brand advocates across every major platform.</p>
+            <ul class="service-features">
+              <li>Content Creation</li>
+              <li>Community Management</li>
+              <li>Influencer Campaigns</li>
+              <li>Social Analytics</li>
+            </ul>
+            <a href="#social" class="service-link group-hover:text-spark-400">Explore Social →</a>
+          </div>
+          <!-- PPC -->
+          <div id="ppc" class="service-card reveal group" style="animation-delay:.2s">
+            <div class="service-icon-wrap bg-spark-500/10 text-spark-400 group-hover:bg-spark-500/20">
+              <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-700 text-white mt-5 mb-3">PPC Advertising</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">Precision-targeted paid campaigns across Google, Meta, and LinkedIn that maximize ROAS and minimize wasted spend.</p>
+            <ul class="service-features">
+              <li>Google Ads Management</li>
+              <li>Meta Ads</li>
+              <li>Retargeting</li>
+              <li>Conversion Optimization</li>
+            </ul>
+            <a href="#ppc" class="service-link group-hover:text-spark-400">Explore PPC →</a>
+          </div>
+          <!-- Content Marketing -->
+          <div class="service-card reveal group" style="animation-delay:.1s">
+            <div class="service-icon-wrap bg-emerald-500/10 text-emerald-400 group-hover:bg-emerald-500/20">
+              <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-700 text-white mt-5 mb-3">Content Marketing</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">Strategic content that educates, engages, and converts. From blog posts to whitepapers, we craft narratives that matter.</p>
+            <ul class="service-features">
+              <li>Blog & Article Writing</li>
+              <li>Video Production</li>
+              <li>Email Campaigns</li>
+              <li>Lead Magnets</li>
+            </ul>
+            <a href="#services" class="service-link group-hover:text-spark-400">Explore Content →</a>
+          </div>
+          <!-- Analytics -->
+          <div class="service-card reveal group" style="animation-delay:.2s">
+            <div class="service-icon-wrap bg-violet-500/10 text-violet-400 group-hover:bg-violet-500/20">
+              <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            </div>
+            <h3 class="font-display text-xl font-700 text-white mt-5 mb-3">Analytics & CRO</h3>
+            <p class="text-gray-400 text-sm leading-relaxed mb-6">Turn data into decisions. We implement full-funnel tracking and optimize every touchpoint to boost conversion rates.</p>
+            <ul class="service-features">
+              <li>GA4 Setup</li>
+              <li>Heatmap Analysis</li>
+              <li>A/B Testing</li>
+              <li>Custom Dashboards</li>
+            </ul>
+            <a href="#services" class="service-link group-hover:text-spark-400">Explore Analytics →</a>
+          </div>
+          <!-- Email Marketing -->
+          <div class="service-card reveal group service-card-cta" style="animation-delay:.3s">
+            <div class="service-cta-inner">
+              <div class="text-5xl mb-4">🚀</div>
+              <h3 class="font-display text-2xl font-800 text-white mb-3">Ready to Ignite Growth?</h3>
+              <p class="text-gray-300 text-sm mb-6">Get a free 30-minute strategy call and a custom growth roadmap for your business.</p>
+              <a href="#contact" class="btn-primary w-full text-center block">Book Free Strategy Call</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── MARKETING PROCESS ─── -->
+    <section class="py-32 relative overflow-hidden">
+      <div class="section-orb section-orb-right"></div>
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-20 reveal">
+          <div class="section-label">How We Work</div>
+          <h2 class="section-title">Our <span class="spark-text-gradient">Marketing Process</span></h2>
+        </div>
+        <div class="process-timeline">
+          <div class="process-line"></div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="process-step reveal">
+              <div class="process-number">01</div>
+              <div class="process-icon-wrap">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+              </div>
+              <h3 class="font-display text-lg font-700 text-white mb-2">Discover & Audit</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Deep-dive into your brand, audience, competitors, and current performance to find your biggest growth opportunities.</p>
+            </div>
+            <div class="process-step reveal" style="animation-delay:.1s">
+              <div class="process-number">02</div>
+              <div class="process-icon-wrap">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+              </div>
+              <h3 class="font-display text-lg font-700 text-white mb-2">Strategize & Plan</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Build a tailored, multi-channel strategy with clear KPIs, timelines, and budget allocation for maximum impact.</p>
+            </div>
+            <div class="process-step reveal" style="animation-delay:.2s">
+              <div class="process-number">03</div>
+              <div class="process-icon-wrap">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <h3 class="font-display text-lg font-700 text-white mb-2">Execute & Launch</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Our specialists execute with precision — from creative production to technical implementation and campaign activation.</p>
+            </div>
+            <div class="process-step reveal" style="animation-delay:.3s">
+              <div class="process-number">04</div>
+              <div class="process-icon-wrap">
+                <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+              </div>
+              <h3 class="font-display text-lg font-700 text-white mb-2">Optimize & Scale</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Continuous analysis, A/B testing, and iteration to compound results — scaling what works and eliminating what doesn't.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CASE STUDIES ─── -->
+    <section id="casestudies" class="py-32 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-20 reveal">
+          <div class="section-label">Proof of Impact</div>
+          <h2 class="section-title">Case <span class="spark-text-gradient">Studies</span></h2>
+          <p class="text-gray-400 text-lg max-w-2xl mx-auto mt-4">Real campaigns. Real results. Explore how we've transformed businesses across industries.</p>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-6">
+          <div class="case-card reveal group col-span-1 lg:col-span-2">
+            <div class="case-img-wrap">
+              <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="TechNova Case Study" class="case-img"/>
+              <div class="case-overlay"></div>
+              <div class="case-tag">E-commerce + SEO</div>
+            </div>
+            <div class="case-content">
+              <h3 class="font-display text-2xl font-700 text-white mb-3">TechNova: 340% Revenue Boost in 8 Months</h3>
+              <p class="text-gray-400 text-sm leading-relaxed mb-6">Scaled TechNova from $400K to $1.76M monthly revenue through an integrated SEO + PPC strategy targeting high-intent buyers.</p>
+              <div class="case-metrics">
+                <div class="case-metric"><span class="text-spark-400 font-display font-800 text-2xl">340%</span><span class="text-gray-500 text-xs">Revenue Growth</span></div>
+                <div class="case-metric"><span class="text-spark-400 font-display font-800 text-2xl">6.8x</span><span class="text-gray-500 text-xs">ROAS</span></div>
+                <div class="case-metric"><span class="text-spark-400 font-display font-800 text-2xl">-42%</span><span class="text-gray-500 text-xs">CPA Reduction</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-col gap-6">
+            <div class="case-card reveal group" style="animation-delay:.1s">
+              <div class="case-img-wrap h-40">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80" alt="Freshbite Case Study" class="case-img"/>
+                <div class="case-overlay"></div>
+                <div class="case-tag">Food & Social</div>
+              </div>
+              <div class="case-content">
+                <h3 class="font-display text-lg font-700 text-white mb-2">Freshbite: 12K Followers → 280K in 5 Months</h3>
+                <div class="case-metrics">
+                  <div class="case-metric"><span class="text-spark-400 font-display font-700 text-lg">23x</span><span class="text-gray-500 text-xs">Follower Growth</span></div>
+                  <div class="case-metric"><span class="text-spark-400 font-display font-700 text-lg">189%</span><span class="text-gray-500 text-xs">Sales Lift</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="case-card reveal group" style="animation-delay:.2s">
+              <div class="case-img-wrap h-40">
+                <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=400&q=80" alt="FinEdge Case Study" class="case-img"/>
+                <div class="case-overlay"></div>
+                <div class="case-tag">Finance + PPC</div>
+              </div>
+              <div class="case-content">
+                <h3 class="font-display text-lg font-700 text-white mb-2">FinEdge: 520% Lead Volume Increase</h3>
+                <div class="case-metrics">
+                  <div class="case-metric"><span class="text-spark-400 font-display font-700 text-lg">520%</span><span class="text-gray-500 text-xs">More Leads</span></div>
+                  <div class="case-metric"><span class="text-spark-400 font-display font-700 text-lg">4.1x</span><span class="text-gray-500 text-xs">ROI</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="text-center mt-12 reveal">
+          <a href="#casestudies" class="btn-outline">View All Case Studies →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TESTIMONIALS ─── -->
+    <section class="py-32 relative overflow-hidden">
+      <div class="section-orb section-orb-left"></div>
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-20 reveal">
+          <div class="section-label">Client Love</div>
+          <h2 class="section-title">What Our <span class="spark-text-gradient">Clients Say</span></h2>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="text-gray-300 leading-relaxed my-5">"GrowthSpark tripled our organic traffic in just six months. Their SEO team is genuinely world-class — they don't just chase rankings, they build lasting authority."</p>
+            <div class="flex items-center gap-3">
+              <div class="avatar-ring"><img src="https://i.pravatar.cc/48?img=11" alt="Sarah Chen" class="w-10 h-10 rounded-full"/></div>
+              <div>
+                <div class="text-white font-600 text-sm">Sarah Chen</div>
+                <div class="text-gray-500 text-xs">CMO, TechNova Inc.</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card reveal" style="animation-delay:.1s">
+            <div class="stars">★★★★★</div>
+            <p class="text-gray-300 leading-relaxed my-5">"The PPC campaigns ran by GrowthSpark achieved a 6.8x ROAS in month two. Their transparent reporting and proactive communication is refreshing in an industry full of black boxes."</p>
+            <div class="flex items-center gap-3">
+              <div class="avatar-ring"><img src="https://i.pravatar.cc/48?img=32" alt="Marcus Williams" class="w-10 h-10 rounded-full"/></div>
+              <div>
+                <div class="text-white font-600 text-sm">Marcus Williams</div>
+                <div class="text-gray-500 text-xs">CEO, FinEdge Solutions</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card reveal" style="animation-delay:.2s">
+            <div class="stars">★★★★★</div>
+            <p class="text-gray-300 leading-relaxed my-5">"From zero social presence to 280K engaged followers — in five months! The content team at GrowthSpark truly understands brand storytelling. Worth every penny."</p>
+            <div class="flex items-center gap-3">
+              <div class="avatar-ring"><img src="https://i.pravatar.cc/48?img=47" alt="Amara Osei" class="w-10 h-10 rounded-full"/></div>
+              <div>
+                <div class="text-white font-600 text-sm">Amara Osei</div>
+                <div class="text-gray-500 text-xs">Founder, Freshbite</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card reveal">
+            <div class="stars">★★★★★</div>
+            <p class="text-gray-300 leading-relaxed my-5">"Switching to GrowthSpark was the best marketing decision we made. Their data-first approach eliminated $80K in wasted ad spend in the first 90 days alone."</p>
+            <div class="flex items-center gap-3">
+              <div class="avatar-ring"><img src="https://i.pravatar.cc/48?img=59" alt="James Park" class="w-10 h-10 rounded-full"/></div>
+              <div>
+                <div class="text-white font-600 text-sm">James Park</div>
+                <div class="text-gray-500 text-xs">VP Marketing, CloudCore</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card reveal" style="animation-delay:.1s">
+            <div class="stars">★★★★★</div>
+            <p class="text-gray-300 leading-relaxed my-5">"The team feels like a true extension of our in-house marketing. They're proactive, deeply knowledgeable, and consistently exceed our targets quarter after quarter."</p>
+            <div class="flex items-center gap-3">
+              <div class="avatar-ring"><img src="https://i.pravatar.cc/48?img=23" alt="Priya Sharma" class="w-10 h-10 rounded-full"/></div>
+              <div>
+                <div class="text-white font-600 text-sm">Priya Sharma</div>
+                <div class="text-gray-500 text-xs">Dir. of Growth, EduPath</div>
+              </div>
+            </div>
+          </div>
+          <div class="testimonial-card reveal" style="animation-delay:.2s">
+            <div class="stars">★★★★★</div>
+            <p class="text-gray-300 leading-relaxed my-5">"GrowthSpark revamped our entire content strategy. Lead quality improved dramatically — our sales team is closing 40% more deals from inbound marketing."</p>
+            <div class="flex items-center gap-3">
+              <div class="avatar-ring"><img src="https://i.pravatar.cc/48?img=68" alt="David Russo" class="w-10 h-10 rounded-full"/></div>
+              <div>
+                <div class="text-white font-600 text-sm">David Russo</div>
+                <div class="text-gray-500 text-xs">COO, BuildRight</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── INDUSTRY EXPERTISE ─── -->
+    <section class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+          <div class="section-label">Industries We Serve</div>
+          <h2 class="section-title">Deep <span class="spark-text-gradient">Industry Expertise</span></h2>
+        </div>
+        <div class="industries-grid">
+          <div class="industry-chip reveal"><span>🛒</span> E-Commerce</div>
+          <div class="industry-chip reveal"><span>💊</span> Healthcare</div>
+          <div class="industry-chip reveal"><span>🏠</span> Real Estate</div>
+          <div class="industry-chip reveal"><span>📚</span> Education</div>
+          <div class="industry-chip reveal"><span>💳</span> Finance</div>
+          <div class="industry-chip reveal"><span>⚙️</span> SaaS & Tech</div>
+          <div class="industry-chip reveal"><span>🍽️</span> Food & Beverage</div>
+          <div class="industry-chip reveal"><span>✈️</span> Travel & Hospitality</div>
+          <div class="industry-chip reveal"><span>🏋️</span> Fitness & Wellness</div>
+          <div class="industry-chip reveal"><span>⚖️</span> Legal Services</div>
+          <div class="industry-chip reveal"><span>🔨</span> Construction</div>
+          <div class="industry-chip reveal"><span>🚗</span> Automotive</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TOOLS & TECHNOLOGY ─── -->
+    <section class="py-24 relative overflow-hidden">
+      <div class="section-orb section-orb-right"></div>
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+          <div class="section-label">Our Stack</div>
+          <h2 class="section-title">Tools & <span class="spark-text-gradient">Technology</span></h2>
+          <p class="text-gray-400 max-w-2xl mx-auto mt-4">We leverage industry-leading tools to maximize performance, efficiency, and insight across every campaign.</p>
+        </div>
+        <div class="tools-grid">
+          <div class="tool-card reveal"><div class="tool-dot bg-blue-500"></div>Google Analytics 4</div>
+          <div class="tool-card reveal"><div class="tool-dot bg-yellow-500"></div>Google Ads</div>
+          <div class="tool-card reveal"><div class="tool-dot bg-blue-700"></div>Meta Business Suite</div>
+          <div class="tool-card reveal"><div class="tool-dot bg-orange-500"></div>SEMrush</div>
+          <div class="tool-card reveal"><div class="tool-dot bg-emerald-500"></div>Ahrefs</div>
+          <div class="tool-card reveal"><div class="tool-dot bg-sky-500"></div>HubSpot</div>
+          <div class="tool-card reveal"><div class="tool-dot bg-purple-500"></div>Klaviyo</div>
+          <div class="tool-card reveal"><div class="tool-dot bg-red-500"></div>Hotjar</div>
+          <div class="tool-card reveal"><div class="tool-dot bg-indigo-500"></div>LinkedIn Ads</div>
+          <div class="tool-card reveal"><div class="tool-dot bg-pink-500"></div>Canva Pro</div>
+          <div class="tool-card reveal"><div class="tool-dot bg-teal-500"></div>Zapier</div>
+          <div class="tool-card reveal"><div class="tool-dot bg-amber-500"></div>Looker Studio</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── BLOG SECTION ─── -->
+    <section id="blog" class="py-32 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="flex flex-wrap items-end justify-between gap-6 mb-16 reveal">
+          <div>
+            <div class="section-label">Marketing Insights</div>
+            <h2 class="section-title">Latest from the <span class="spark-text-gradient">Blog</span></h2>
+          </div>
+          <a href="#blog" class="btn-outline">All Articles →</a>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="blog-card reveal group">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=500&q=80" alt="Blog post" class="blog-img"/>
+            </div>
+            <div class="blog-content">
+              <div class="blog-meta"><span class="blog-category">SEO</span><span class="blog-date">Mar 10, 2025</span></div>
+              <h3 class="font-display text-lg font-700 text-white mb-3 group-hover:text-spark-400 transition-colors">The 2025 SEO Playbook: What Actually Moves Rankings Now</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Google's AI Overviews changed the game. Here's our data-backed framework for staying on top in the new era of search.</p>
+              <a href="#blog" class="blog-read-more">Read Article →</a>
+            </div>
+          </div>
+          <div class="blog-card reveal group" style="animation-delay:.1s">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=500&q=80" alt="Blog post" class="blog-img"/>
+            </div>
+            <div class="blog-content">
+              <div class="blog-meta"><span class="blog-category">PPC</span><span class="blog-date">Feb 28, 2025</span></div>
+              <h3 class="font-display text-lg font-700 text-white mb-3 group-hover:text-spark-400 transition-colors">How We Achieved 6.8x ROAS for a $50K Monthly Ad Budget</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">A transparent breakdown of the bidding strategy, ad creative, and landing page formula that drove exceptional returns.</p>
+              <a href="#blog" class="blog-read-more">Read Article →</a>
+            </div>
+          </div>
+          <div class="blog-card reveal group" style="animation-delay:.2s">
+            <div class="blog-img-wrap">
+              <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500&q=80" alt="Blog post" class="blog-img"/>
+            </div>
+            <div class="blog-content">
+              <div class="blog-meta"><span class="blog-category">Social Media</span><span class="blog-date">Feb 14, 2025</span></div>
+              <h3 class="font-display text-lg font-700 text-white mb-3 group-hover:text-spark-400 transition-colors">Social Media Trends That Will Define Brand Growth in 2025</h3>
+              <p class="text-gray-400 text-sm leading-relaxed">Short-form video, AI-generated content, and community-led growth — here's how to capitalize on each trend right now.</p>
+              <a href="#blog" class="blog-read-more">Read Article →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── TEAM SECTION ─── -->
+    <section class="py-32 relative overflow-hidden">
+      <div class="section-orb section-orb-left"></div>
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-20 reveal">
+          <div class="section-label">The Humans Behind the Growth</div>
+          <h2 class="section-title">Meet the <span class="spark-text-gradient">Team</span></h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="team-card reveal group">
+            <div class="team-img-wrap"><img src="https://i.pravatar.cc/400?img=11" alt="Elena Vasquez" class="team-img"/><div class="team-social-overlay"><a href="#team" class="team-social-link">in</a><a href="#team" class="team-social-link">tw</a></div></div>
+            <div class="team-info">
+              <h3 class="font-display font-700 text-white text-lg">Elena Vasquez</h3>
+              <p class="text-spark-400 text-sm">CEO & Founder</p>
+              <p class="text-gray-500 text-xs mt-2 leading-relaxed">12 years leading performance marketing at Fortune 500 companies.</p>
+            </div>
+          </div>
+          <div class="team-card reveal group" style="animation-delay:.1s">
+            <div class="team-img-wrap"><img src="https://i.pravatar.cc/400?img=68" alt="Marcus Liu" class="team-img"/><div class="team-social-overlay"><a href="#team" class="team-social-link">in</a><a href="#team" class="team-social-link">tw</a></div></div>
+            <div class="team-info">
+              <h3 class="font-display font-700 text-white text-lg">Marcus Liu</h3>
+              <p class="text-spark-400 text-sm">Head of SEO</p>
+              <p class="text-gray-500 text-xs mt-2 leading-relaxed">Google's #1 ranking expert with 200+ top-position campaigns.</p>
+            </div>
+          </div>
+          <div class="team-card reveal group" style="animation-delay:.2s">
+            <div class="team-img-wrap"><img src="https://i.pravatar.cc/400?img=20" alt="Zoe Mackintosh" class="team-img"/><div class="team-social-overlay"><a href="#team" class="team-social-link">in</a><a href="#team" class="team-social-link">tw</a></div></div>
+            <div class="team-info">
+              <h3 class="font-display font-700 text-white text-lg">Zoe Mackintosh</h3>
+              <p class="text-spark-400 text-sm">Social Media Director</p>
+              <p class="text-gray-500 text-xs mt-2 leading-relaxed">Grew 60+ brand accounts to 100K+ followers in under a year.</p>
+            </div>
+          </div>
+          <div class="team-card reveal group" style="animation-delay:.3s">
+            <div class="team-img-wrap"><img src="https://i.pravatar.cc/400?img=33" alt="Amir Rashid" class="team-img"/><div class="team-social-overlay"><a href="#team" class="team-social-link">in</a><a href="#team" class="team-social-link">tw</a></div></div>
+            <div class="team-info">
+              <h3 class="font-display font-700 text-white text-lg">Amir Rashid</h3>
+              <p class="text-spark-400 text-sm">PPC Lead</p>
+              <p class="text-gray-500 text-xs mt-2 leading-relaxed">Managed $50M+ in ad spend across Google, Meta, and LinkedIn.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CAREERS ─── -->
+    <section id="careers" class="py-24 relative">
+      <div class="max-w-7xl mx-auto px-6">
+        <div class="careers-banner reveal">
+          <div class="careers-banner-content">
+            <div class="section-label" style="justify-content:start">Join Our Team</div>
+            <h2 class="font-display text-4xl font-800 text-white mb-4">Build the Future of <span class="spark-text-gradient">Marketing</span></h2>
+            <p class="text-gray-300 leading-relaxed max-w-lg mb-8">We're always looking for brilliant, passionate marketers, analysts, and creatives. Remote-first, global team, serious perks.</p>
+            <div class="flex flex-wrap gap-4">
+              <a href="#careers" class="btn-primary">View Open Roles →</a>
+              <a href="#about" class="btn-ghost">Our Culture</a>
+            </div>
+          </div>
+          <div class="careers-badges">
+            <div class="career-badge"><span class="text-2xl">🌍</span><span>Remote-First</span></div>
+            <div class="career-badge"><span class="text-2xl">📈</span><span>Equity Options</span></div>
+            <div class="career-badge"><span class="text-2xl">🏖️</span><span>Unlimited PTO</span></div>
+            <div class="career-badge"><span class="text-2xl">📚</span><span>$3K Learning Budget</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── CONTACT CTA ─── -->
+    <section id="contact" class="py-32 relative overflow-hidden">
+      <div class="contact-glow"></div>
+      <div class="max-w-4xl mx-auto px-6 relative z-10">
+        <div class="text-center mb-16 reveal">
+          <div class="section-label">Get In Touch</div>
+          <h2 class="section-title">Ready to <span class="spark-text-gradient">Spark Growth?</span></h2>
+          <p class="text-gray-400 text-lg mt-4">Get your free 30-minute strategy call + a custom growth audit. No pressure, no fluff — just data-driven insights.</p>
+        </div>
+        <div class="contact-form-card reveal">
+          <form id="contactForm" class="space-y-6" novalidate>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-input" placeholder="Jane Smith" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Company</label>
+                <input type="text" class="form-input" placeholder="Acme Corp"/>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-input" placeholder="jane@company.com" required/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Monthly Budget</label>
+                <select class="form-input form-select">
+                  <option value="">Select range...</option>
+                  <option>$1K – $5K</option>
+                  <option>$5K – $20K</option>
+                  <option>$20K – $50K</option>
+                  <option>$50K+</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Service Interest</label>
+              <div class="flex flex-wrap gap-3 mt-2">
+                <label class="service-checkbox"><input type="checkbox" value="SEO"/><span>SEO</span></label>
+                <label class="service-checkbox"><input type="checkbox" value="PPC"/><span>PPC</span></label>
+                <label class="service-checkbox"><input type="checkbox" value="Social"/><span>Social Media</span></label>
+                <label class="service-checkbox"><input type="checkbox" value="Content"/><span>Content</span></label>
+                <label class="service-checkbox"><input type="checkbox" value="Analytics"/><span>Analytics</span></label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tell Us About Your Goals</label>
+              <textarea class="form-input form-textarea" placeholder="What are your biggest marketing challenges? What results are you aiming for?" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn-primary btn-lg w-full text-center" id="submitBtn">
+              <span id="submitText">Send My Free Audit Request 🚀</span>
+            </button>
+          </form>
+          <div id="formSuccess" class="hidden text-center py-10">
+            <div class="text-6xl mb-4">🎉</div>
+            <h3 class="font-display text-2xl font-700 text-white mb-2">You're All Set!</h3>
+            <p class="text-gray-400">Our team will reach out within 24 hours to schedule your free strategy call.</p>
+          </div>
+        </div>
+        <!-- Contact Details -->
+        <div class="grid md:grid-cols-3 gap-6 mt-12 reveal">
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📧</div>
+            <div class="text-gray-400 text-sm mb-1">Email Us</div>
+            <a href="mailto:hello@growthspark.io" class="text-white font-500 hover:text-spark-400 transition-colors">hello@growthspark.io</a>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📞</div>
+            <div class="text-gray-400 text-sm mb-1">Call Us</div>
+            <a href="tel:+18005551234" class="text-white font-500 hover:text-spark-400 transition-colors">+1 (800) 555-1234</a>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-detail-icon">📍</div>
+            <div class="text-gray-400 text-sm mb-1">HQ</div>
+            <span class="text-white font-500">New York, NY 10001</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="border-t border-white/5 pt-20 pb-10">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid lg:grid-cols-5 gap-12 mb-16">
+        <!-- Brand -->
+        <div class="lg:col-span-2">
+          <a href="#home" class="flex items-center gap-3 mb-6">
+            <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-10 h-10">
+              <circle cx="20" cy="20" r="20" fill="url(#rocketBg2)"/>
+              <path d="M20 8C20 8 26 12 26 20C26 25 23.5 28 20 32C16.5 28 14 25 14 20C14 12 20 8 20 8Z" fill="white" opacity="0.95"/>
+              <circle cx="20" cy="20" r="3" fill="url(#rocketBg2)"/>
+              <path d="M14 22L10 26L14 24L14 22Z" fill="white" opacity="0.7"/>
+              <path d="M26 22L30 26L26 24L26 22Z" fill="white" opacity="0.7"/>
+              <path d="M17 29L20 35L23 29" fill="url(#flameFill2)" opacity="0.9"/>
+              <defs>
+                <linearGradient id="rocketBg2" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#f97316"/>
+                  <stop offset="1" stop-color="#ea580c"/>
+                </linearGradient>
+                <linearGradient id="flameFill2" x1="20" y1="29" x2="20" y2="35" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#fbbf24"/>
+                  <stop offset="1" stop-color="#f97316"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <span class="font-display text-xl font-800 tracking-tight">Growth<span class="text-spark-500">Spark</span></span>
+          </a>
+          <p class="text-gray-400 leading-relaxed mb-6 max-w-xs">We engineer data-driven marketing strategies that ignite measurable growth for ambitious brands worldwide.</p>
+          <div class="flex gap-3">
+            <a href="#" class="social-icon" aria-label="LinkedIn">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Twitter">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="Instagram">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="#" class="social-icon" aria-label="YouTube">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="white"/></svg>
+            </a>
+          </div>
+        </div>
+        <!-- Links -->
+        <div>
+          <h4 class="footer-heading">Company</h4>
+          <ul class="footer-links">
+            <li><a href="#about">About Us</a></li>
+            <li><a href="#team">Our Team</a></li>
+            <li><a href="#careers">Careers</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Services</h4>
+          <ul class="footer-links">
+            <li><a href="#seo">SEO</a></li>
+            <li><a href="#social">Social Media</a></li>
+            <li><a href="#ppc">PPC Advertising</a></li>
+            <li><a href="#services">Content Marketing</a></li>
+            <li><a href="#services">Analytics & CRO</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-heading">Newsletter</h4>
+          <p class="text-gray-400 text-sm mb-4">Weekly marketing insights, case studies, and growth tips. No spam.</p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="your@email.com" class="newsletter-input"/>
+            <button class="newsletter-btn">→</button>
+          </div>
+          <p class="text-gray-600 text-xs mt-3">Join 12,000+ marketers</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="text-gray-600 text-sm">© 2025 GrowthSpark Agency. All rights reserved.</p>
+        <div class="flex gap-6">
+          <a href="#" class="text-gray-600 hover:text-gray-400 text-sm transition-colors">Privacy Policy</a>
+          <a href="#" class="text-gray-600 hover:text-gray-400 text-sm transition-colors">Terms of Service</a>
+          <a href="#" class="text-gray-600 hover:text-gray-400 text-sm transition-colors">Cookie Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="backToTop" class="back-to-top" aria-label="Back to top">
+    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
